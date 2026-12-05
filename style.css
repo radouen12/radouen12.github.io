@@ -268,7 +268,7 @@ footer { position: relative; z-index: 2; text-align: center; padding: 30px; colo
 .f-links { margin: -14px 0 44px; }
 .arr { display: inline-block; transition: transform .35s var(--ease); }
 .btn:hover .arr { transform: translate(3px, -3px); }
-#fekra-cms { margin-top: 90px; scroll-margin-top: 90px; }
+.cms-block { margin-top: 90px; scroll-margin-top: 90px; }
 .cms-head { max-width: 760px; margin-bottom: 36px; }
 .cms-title { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.8px; margin-bottom: 14px; }
 .cms-sub { color: var(--mut); font-size: 17px; }

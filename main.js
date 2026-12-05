@@ -81,8 +81,7 @@
   });
 
   /* fekra CMS: turn the cards into an interactive explorer (auto-plays, pauses on hover) */
-  const cms = $('.cms');
-  if (cms) {
+  $$('.cms').forEach((cms) => {
     const items = $$('.cm', cms).map((c) => ({ ic: $('.cm-ic', c).textContent, t: $('h4', c).textContent, d: $('p:not(.easy)', c).textContent, ez: $('.easy', c).textContent }));
     const box = document.createElement('div'); box.className = 'cmsx reveal';
     const list = document.createElement('div'); list.className = 'cmsx-list'; list.setAttribute('role', 'tablist');
@@ -110,7 +109,7 @@
     box.addEventListener('pointerleave', () => box.classList.remove('paused'));
     box.append(list, panel); cms.replaceWith(box); bindGlow(panel);
     show(0); restart(); // .reveal on the box is picked up by the reveal observer below
-  }
+  });
 
   /* cursor glow */
   const glow = $('.cursor-glow');
