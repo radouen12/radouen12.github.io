@@ -65,6 +65,53 @@
     pic.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
   });
 
+  /* spotlight border: every surface knows where the cursor is */
+  if (matchMedia('(hover: hover)').matches) $$('.tile, .pcard, .box, .plat, .band, .cmsx-panel').forEach((c) => c.addEventListener('pointermove', (e) => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+  // the CMS panel is created below, so bind it after
+  const bindGlow = (c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); });
+
+  /* GEO tile: the AI answer types itself, again and again */
+  $$('.typing').forEach((el) => {
+    const full = el.dataset.text; let i = 0, started = false;
+    const run = () => { el.textContent = full.slice(0, i); if (i < full.length) { i++; setTimeout(run, 28); } else setTimeout(() => { i = 0; run(); }, 3500); };
+    if (reduce) { el.textContent = full; return; }
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting && !started) { started = true; o.disconnect(); run(); } }, { threshold: .4 }).observe(el);
+  });
+
+  /* fekra CMS: turn the cards into an interactive explorer (auto-plays, pauses on hover) */
+  const cms = $('.cms');
+  if (cms) {
+    const items = $$('.cm', cms).map((c) => ({ ic: $('.cm-ic', c).textContent, t: $('h4', c).textContent, d: $('p:not(.easy)', c).textContent, ez: $('.easy', c).textContent }));
+    const box = document.createElement('div'); box.className = 'cmsx reveal';
+    const list = document.createElement('div'); list.className = 'cmsx-list'; list.setAttribute('role', 'tablist');
+    const panel = document.createElement('div'); panel.className = 'cmsx-panel'; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-live', 'polite');
+    const btns = items.map((it, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+      b.innerHTML = `<span class="e"></span><span class="t"></span><span class="pg"></span>`; $('.e', b).textContent = it.ic; $('.t', b).textContent = it.t; b.title = it.t;
+      b.addEventListener('click', () => { show(i); restart(); }); list.appendChild(b); return b;
+    });
+    const tones = ['var(--a1)', 'var(--a2)', 'var(--a3)', 'var(--a4)'];
+    let cur = -1, timer;
+    function show(i) {
+      cur = i; btns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+      btns[i].querySelector('.pg').style.animation = 'none'; void btns[i].offsetWidth; btns[i].querySelector('.pg').style.animation = '';
+      panel.style.setProperty('--tone', tones[i % 4]);
+      const it = items[i];
+      panel.innerHTML = `<div class="swap"><div class="big"></div><h4></h4><p class="d"></p><p class="ez"><b>Made easier</b><span></span></p></div><div class="num">${String(i + 1).padStart(2, '0')}</div>`;
+      $('.big', panel).textContent = it.ic; $('h4', panel).textContent = it.t; $('.d', panel).textContent = it.d; $('.ez span', panel).textContent = it.ez;
+      if (innerWidth <= 960) btns[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+    const DUR = 6000;
+    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!box.classList.contains('paused')) show((cur + 1) % items.length); }, DUR); }
+    box.style.setProperty('--dur', DUR / 1000 + 's');
+    box.addEventListener('pointerenter', () => box.classList.add('paused'));
+    box.addEventListener('pointerleave', () => box.classList.remove('paused'));
+    box.append(list, panel); cms.replaceWith(box); bindGlow(panel);
+    show(0); restart(); // .reveal on the box is picked up by the reveal observer below
+  }
+
   /* cursor glow */
   const glow = $('.cursor-glow');
   if (!reduce) addEventListener('pointermove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });

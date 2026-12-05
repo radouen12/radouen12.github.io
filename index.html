@@ -74,12 +74,12 @@
 
 <!-- NUMBERS -->
 <section id="numbers" class="numbers">
-  <div class="wrap">
+  <div class="wrap"><div class="band">
     <div class="stat reveal"><b data-count="913">0</b><span>articles published automatically</span></div>
     <div class="stat reveal d1"><b data-count="103730">0</b><span>Instagram views in 28 days</span></div>
     <div class="stat reveal d2"><b data-count="46272">0</b><span>YouTube views</span></div>
     <div class="stat reveal d3"><b data-count="40" data-suffix="%" data-prefix="&gt;">0</b><span>LLM cost cut with model routing</span></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- SERVICES -->
@@ -87,36 +87,73 @@
   <div class="wrap">
     <p class="kicker reveal">What I do</p>
     <h2 class="words d1">Automation that ships, AI that pays for itself</h2>
-    <div class="cards">
-      <article class="card tilt reveal">
-        <div class="ic">◎</div>
-        <h3>GEO: SEO for generative AI</h3>
-        <p>Getting brands cited by ChatGPT, Gemini, Perplexity and AI Overviews: <code>llms.txt</code>, AI-readable catalogues, JSON-LD, entity-rich content, edge pre-rendering for crawlers, plus classic SEO and Core Web Vitals.</p>
+    <div class="bento">
+      <article class="tile t-geo tilt reveal" style="--tone: var(--a1)">
+        <div class="t-txt">
+          <span class="t-tag">GEO</span>
+          <h3>SEO for generative AI</h3>
+          <p>Getting brands cited by ChatGPT, Gemini, Perplexity and AI Overviews: <code>llms.txt</code>, AI-readable catalogues, JSON-LD, entity-rich content and pre-rendering for crawlers.</p>
+        </div>
+        <div class="vis v-chat" aria-hidden="true">
+          <div class="q">Best LED shop in Tunisia?</div>
+          <div class="a"><span class="ai">✦</span><span class="typing" data-text="According to fekra.store, they deliver LED lighting to all 24 governorates, cash on delivery…"></span></div>
+          <div class="cite"><i></i>fekra.store <b>cited</b></div>
+        </div>
       </article>
-      <article class="card tilt reveal d1">
-        <div class="ic">⚙</div>
-        <h3>AI agent skills</h3>
-        <p>Custom Claude Code and Antigravity skills, MCP servers and clients, and multi-agent teams: an orchestrator model plans and approves while subagents research, write and check, with humans in the loop where it matters.</p>
+
+      <article class="tile t-cost tilt reveal d1" style="--tone: var(--a4)">
+        <div class="t-txt">
+          <span class="t-tag">Cost</span>
+          <h3>AI cost management</h3>
+          <p>Model routing by price and accuracy, prompt and response caching, token budgets, and code paths that skip the model entirely.</p>
+        </div>
+        <div class="vis v-bars" aria-hidden="true">
+          <div class="bars"><i style="--h:100%"></i><i style="--h:92%"></i><i style="--h:80%"></i><i style="--h:71%"></i><i style="--h:63%"></i><i style="--h:58%"></i></div>
+          <div class="big-num">−40%</div><div class="lbl">monthly AI bill</div>
+        </div>
       </article>
-      <article class="card tilt reveal d2">
-        <div class="ic">⚡</div>
-        <h3>Vibe-coded products</h3>
-        <p>Full products shipped in weeks with AI pair-programming: React, Next.js, Cloudflare Pages & Workers, Supabase, admin back offices, auth and roles, payments-free COD flows, 100+ automated tests.</p>
+
+      <article class="tile t-skill tilt reveal d2" style="--tone: var(--a2)">
+        <div class="t-txt">
+          <span class="t-tag">Agents</span>
+          <h3>AI agent skills</h3>
+          <p>Claude Code and Antigravity skills, MCP servers, and orchestrator + subagent teams with humans in the loop.</p>
+        </div>
+        <div class="vis v-term" aria-hidden="true">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <code class="ln l1"><b>opus</b> plan 20 stories</code>
+          <code class="ln l2"><b>sonnet×7</b> drafting…</code>
+          <code class="ln l3"><b>opus</b> approve ✓</code>
+        </div>
       </article>
-      <article class="card tilt reveal">
-        <div class="ic">↻</div>
-        <h3>End-to-end automation</h3>
-        <p>Pipelines that gather, write, render and publish on schedule: video reels with FFmpeg and headless browsers, Facebook, Instagram and YouTube posting, n8n workflows, scraping, alerts and dashboards.</p>
+
+      <article class="tile t-auto tilt reveal" style="--tone: var(--a3)">
+        <div class="t-txt">
+          <span class="t-tag">Automation</span>
+          <h3>End-to-end automation</h3>
+          <p>Pipelines that gather, write, render and publish on schedule: FFmpeg reels, Facebook, Instagram and YouTube posting, n8n, scraping, alerts.</p>
+        </div>
+        <div class="vis v-flow" aria-hidden="true">
+          <span>Gather</span><i></i><span>Write</span><i></i><span>Render</span><i></i><span>Post</span>
+        </div>
       </article>
-      <article class="card tilt reveal d1">
-        <div class="ic">$</div>
-        <h3>AI cost management</h3>
-        <p>Model routing by price and accuracy, prompt caching, response caching, token budgets per batch, structured outputs and code paths that skip the model entirely. Result: more than 40% lower AI bills.</p>
+
+      <article class="tile t-vibe tilt reveal d1" style="--tone: var(--a1)">
+        <div class="t-txt">
+          <span class="t-tag">Products</span>
+          <h3>Vibe-coded products</h3>
+          <p>Full products in weeks: React, Next.js, Cloudflare, Supabase, back offices, roles, 100+ tests.</p>
+        </div>
+        <div class="vis v-ship" aria-hidden="true"><b>6</b><span>AI projects<br>in production</span></div>
       </article>
-      <article class="card tilt reveal d2">
-        <div class="ic">❖</div>
-        <h3>RAG & AI assistants</h3>
-        <p>Enterprise RAG chatbots, booking assistants in 6 languages including Tunisian Derja, real-time speech translation and voice-over, grounded answers with schema-validated outputs.</p>
+
+      <article class="tile t-rag tilt reveal d2" style="--tone: var(--a2)">
+        <div class="t-txt">
+          <span class="t-tag">Assistants</span>
+          <h3>RAG & AI assistants</h3>
+          <p>Enterprise RAG chatbots, booking assistants in 6 languages including Tunisian Derja, real-time speech translation and voice-over.</p>
+        </div>
+        <div class="vis v-langs" aria-hidden="true"><span>EN</span><span>FR</span><span>عربي</span><span>Derja</span><span>Arabizi</span><span>DE</span></div>
       </article>
     </div>
   </div>
